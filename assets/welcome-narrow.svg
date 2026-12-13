@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="335" viewBox="0 0 640 335" role="img">
+<title>Hi, I’m sss7nk.</title>
+<style>
+text{font-family:Arial,'Yu Gothic',sans-serif}
+.title{font-family:Georgia,'Times New Roman',serif}
+@media (prefers-reduced-motion:no-preference){
+ .wind{animation:drift var(--t) linear var(--d) infinite}
+ .turn{animation:turn 18s linear infinite}
+ .float{animation:fly 6s ease-in-out infinite}
+ .glow{animation:glow 5s ease-in-out infinite alternate}
+}
+@keyframes drift{0%{transform:translate(0,-45px) rotate(0deg)}
+ 45%{transform:translate(-85px,var(--mid)) rotate(155deg)}
+ 75%{transform:translate(-80px,var(--low)) rotate(280deg)}
+ 100%{transform:translate(-180px,var(--end)) rotate(400deg)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes fly{50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes glow{from{opacity:.42}to{opacity:.95}}
+</style>
+<defs><linearGradient id="ink" x2="1" y2=".35">
+<stop stop-color="#18151e"/><stop offset=".65" stop-color="#29232f"/><stop offset="1" stop-color="#493744"/>
+</linearGradient><radialGradient id="halo"><stop stop-color="#ffdabe" stop-opacity=".45"/><stop offset="1" stop-color="#ffdcba" stop-opacity="0"/></radialGradient>
+<clipPath id="frame"><rect width="640" height="335" rx="10"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect width="100%" height="100%" fill="url(#ink)"/>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+ .rise{animation:rise 1s ease-out both}
+ .thread{animation:pass 12s ease-in-out infinite}
+ .spark{animation:shine 5s ease-in-out var(--delay,0s) infinite}
+ .mist{animation:mist 16s ease-in-out infinite alternate}
+ .caret{animation:write 8s steps(6) infinite}
+ .trace{animation:trace 8s steps(6) infinite}
+ .tilt{animation:tilt 9s ease-in-out infinite}
+ .cycle{animation:cycle 13s ease-in-out var(--delay,0s) infinite}
+ .tap{animation:tap 9s ease-in-out infinite}
+}
+@keyframes mist{to{transform:translateX(42px)}}
+@keyframes write{0%,20%{transform:translateX(-84px)}53%,92%{transform:translateX(0)}}
+@keyframes trace{0%,20%{stroke-dashoffset:84}53%,92%{stroke-dashoffset:0}}
+@keyframes tilt{0%,62%,100%{transform:rotate(0)}71%{transform:rotate(-12deg)}82%{transform:rotate(8deg)}}
+@keyframes tap{0%,65%,85%,100%{opacity:.15}71%,79%{opacity:1}}
+@keyframes cycle{0%,27%,100%{opacity:.08}13%{opacity:.88}}
+@keyframes rise{from{opacity:.55;transform:translateY(6px)}}
+@keyframes pass{0%,20%{stroke-dashoffset:150}80%,100%{stroke-dashoffset:-1150}}
+@keyframes shine{0%,100%{opacity:.22}50%{opacity:1}}
+</style><g transform="translate(548 63) scale(0.59)"><circle class="glow" r="137" fill="url(#halo)"/>
+<circle r="63" stroke="#e9c399" stroke-opacity=".35" fill="none"/>
+<path fill="#fee4c6" d="M12-62A63 63 0 1 0 61 14A60 60 0 0 1 12-62Z"/>
+<g class="mist" fill="#dbb6c8" opacity=".62"><path d="M-180 31Q-120 26-95 20Q-66 16-43 24L69 31ZM-13-19Q18-25 34-24Q52-33 86-27L147-19Z"/></g><g class="spark" fill="#ead0a7" style="--delay:-2s" transform="translate(-97 -43) scale(0.9)"><path d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12Z"/></g><g class="spark" fill="#ead0a7" style="--delay:-1s" transform="translate(84 46) scale(0.65)"><path d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12Z"/></g></g><path transform="translate(0 335) scale(0.593 0.35)" d="M0 0L175-13 365-6 607-28 698-18 900-63 942-54 1015-72 1080-56V0Z" fill="#796078" opacity=".6"/><path transform="translate(0 335) scale(0.593 0.35)" d="M0-12L246-4 421-14 701-4 810-30 896-21 1080-50V0H0Z" fill="#17131d"/><text x="35" y="152" fill="#ead0a7" font-size="29" font-weight="bold">I’m an independent developer.</text>
+<text x="35" y="204" fill="#fff5ef" font-size="28" >I like figuring out what makes a multiplayer</text>
+<text x="35" y="247" fill="#fff5ef" font-size="28" >game fun with friends, or how a desktop</text>
+<text x="35" y="290" fill="#fff5ef" font-size="28" >tool can save a few clicks every day.</text>
+<text x="35" y="104" fill="#f29aac" font-size="21" letter-spacing="4">ようこそ</text>
+<g class="rise"><text x="34" y="66" fill="#fff5ef" font-size="51" class="title">Hi, I’m sss7nk.</text>
+</g></g></svg>

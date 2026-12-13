@@ -27,20 +27,31 @@ text{font-family:Arial,'Yu Gothic',sans-serif}
  .rise{animation:rise 1s ease-out both}
  .thread{animation:pass 12s ease-in-out infinite}
  .spark{animation:shine 5s ease-in-out var(--delay,0s) infinite}
- .caret{animation:shine 2.8s ease-in-out infinite}
+ .mist{animation:mist 16s ease-in-out infinite alternate}
+ .caret{animation:write 8s steps(6) infinite}
+ .trace{animation:trace 8s steps(6) infinite}
+ .tilt{animation:tilt 9s ease-in-out infinite}
+ .cycle{animation:cycle 13s ease-in-out var(--delay,0s) infinite}
+ .tap{animation:tap 9s ease-in-out infinite}
 }
+@keyframes mist{to{transform:translateX(42px)}}
+@keyframes write{0%,20%{transform:translateX(-84px)}53%,92%{transform:translateX(0)}}
+@keyframes trace{0%,20%{stroke-dashoffset:84}53%,92%{stroke-dashoffset:0}}
+@keyframes tilt{0%,62%,100%{transform:rotate(0)}71%{transform:rotate(-12deg)}82%{transform:rotate(8deg)}}
+@keyframes tap{0%,65%,85%,100%{opacity:.15}71%,79%{opacity:1}}
+@keyframes cycle{0%,27%,100%{opacity:.08}13%{opacity:.88}}
 @keyframes rise{from{opacity:.55;transform:translateY(6px)}}
 @keyframes pass{0%,20%{stroke-dashoffset:150}80%,100%{stroke-dashoffset:-1150}}
 @keyframes shine{0%,100%{opacity:.22}50%{opacity:1}}
 </style><circle class="glow" cx="540" cy="32" r="143" fill="url(#halo)"/><text x="35" y="51" fill="#fff5ef" font-size="39" class="title">What I build</text>
 <text x="586" y="47" fill="#ead0a7" font-size="22" letter-spacing="4" text-anchor="end">開発分野</text>
 <path d="M36 72H584" stroke="#c7a6b8" opacity=".32"/>
-<path class="thread" d="M36 72H584" stroke="#ead0a7" stroke-width="2" stroke-dasharray="90 1600" opacity=".75"/><g transform="translate(68 126)"><circle r="35" fill="#221d28" stroke="#755664"/><path stroke="#f29aac" stroke-linecap="round" stroke-linejoin="round" d="M-16-12H16Q23-12 26 9Q27 23 14 12L9 7H-9L-14 12Q-27 23-26 9Q-23-12-16-12ZM-16-1H-6M-11-6V4M11 1h.1M16-4h.1" fill="none" stroke-width="3.5"/><g class="turn" style="animation-delay:-0s"><path d="M-39 0A39 39 0 0 1-19-34" stroke="#f29aac" stroke-width="2" fill="none"/><g class="spark" fill="#ead0a7" style="--delay:-0s" transform="translate(-19 -34) scale(0.59)"><path d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12Z"/></g></g><text x="58" y="-3" fill="#fff5ef" font-size="33" class="title">Multiplayer games</text>
-<text x="58" y="31" fill="#d2c8d7" font-size="26" >Game design and prototyping</text>
-</g><g transform="translate(68 219)"><circle r="35" fill="#221d28" stroke="#755664"/><path stroke="#ead0a7" stroke-linecap="round" stroke-linejoin="round" d="M-21-16H21V12H-21ZM-21-7H21M-8 12V19M8 12V19M-15 19H15M-11-7V12" fill="none" stroke-width="3.5"/><g class="turn" style="animation-delay:-4s"><path d="M-39 0A39 39 0 0 1-19-34" stroke="#ead0a7" stroke-width="2" fill="none"/><g class="spark" fill="#ead0a7" style="--delay:-1s" transform="translate(-19 -34) scale(0.59)"><path d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12Z"/></g></g><text x="58" y="-3" fill="#fff5ef" font-size="33" class="title">Desktop software</text>
+<path class="thread" d="M36 72H584" stroke="#ead0a7" stroke-width="2" stroke-dasharray="90 1600" opacity=".75"/><g transform="translate(68 126)"><circle r="35" fill="#221d28" stroke="#755664"/><g class="tilt"><path stroke="#f29aac" stroke-linecap="round" stroke-linejoin="round" d="M-16-12H16Q23-12 26 9Q27 23 14 12L9 7H-9L-14 12Q-27 23-26 9Q-23-12-16-12ZM-16-1H-6M-11-6V4M11 1h.1M16-4h.1" fill="none" stroke-width="3.5"/><circle class="tap" cx="16" cy="-4" r="5" fill="#ffdbbb"/></g><text x="58" y="-3" fill="#fff5ef" font-size="33" class="title">Multiplayer games</text>
+<text x="58" y="31" fill="#d2c8d7" font-size="26" >Game design and Unity prototypes</text>
+</g><g transform="translate(68 219)"><circle r="35" fill="#221d28" stroke="#755664"/><g class=""><path stroke="#ead0a7" stroke-linecap="round" stroke-linejoin="round" d="M-21-16H21V12H-21ZM-21-7H21M-8 12V19M8 12V19M-15 19H15M-11-7V12" fill="none" stroke-width="3.5"/></g><path d="M-4-3h19v10H-4Z" fill="#ead0a7" opacity=".27"/><text x="58" y="-3" fill="#fff5ef" font-size="33" class="title">Desktop software</text>
 <text x="58" y="31" fill="#d2c8d7" font-size="26" >Windows apps and customization</text>
-</g><g transform="translate(68 312)"><circle r="35" fill="#221d28" stroke="#755664"/><path stroke="#cfbce6" stroke-linecap="round" stroke-linejoin="round" d="M-11-11L-22 0-11 11M11-11L22 0 11 11M5-18L-5 18" fill="none" stroke-width="3.5"/><g class="turn" style="animation-delay:-8s"><path d="M-39 0A39 39 0 0 1-19-34" stroke="#cfbce6" stroke-width="2" fill="none"/><g class="spark" fill="#ead0a7" style="--delay:-2s" transform="translate(-19 -34) scale(0.59)"><path d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12Z"/></g></g><text x="58" y="-3" fill="#fff5ef" font-size="33" class="title">Web &amp; UI/UX</text>
+</g><g transform="translate(68 312)"><circle r="35" fill="#221d28" stroke="#755664"/><g class=""><path stroke="#cfbce6" stroke-linecap="round" stroke-linejoin="round" d="M-11-11L-22 0-11 11M11-11L22 0 11 11M5-18L-5 18" fill="none" stroke-width="3.5"/></g><g class="spark" fill="#ead0a7" style="--delay:-2s" transform="translate(25 -22) scale(0.65)"><path d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12Z"/></g><text x="58" y="-3" fill="#fff5ef" font-size="33" class="title">Web &amp; UI/UX</text>
 <text x="58" y="31" fill="#d2c8d7" font-size="26" >Interactive tools and interfaces</text>
-</g><g transform="translate(68 405)"><circle r="35" fill="#221d28" stroke="#755664"/><path stroke="#f29aac" stroke-linecap="round" stroke-linejoin="round" d="M-16-10Q-9-24 8-17L17-9M17-19V-9H7M16 10Q9 24-8 17L-17 9M-17 19V9H-7M0-6L5 0 0 6-5 0Z" fill="none" stroke-width="3.5"/><g class="turn" style="animation-delay:-12s"><path d="M-39 0A39 39 0 0 1-19-34" stroke="#f29aac" stroke-width="2" fill="none"/><g class="spark" fill="#ead0a7" style="--delay:-3s" transform="translate(-19 -34) scale(0.59)"><path d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12Z"/></g></g><text x="58" y="-3" fill="#fff5ef" font-size="33" class="title">Automation</text>
+</g><g transform="translate(68 405)"><circle r="35" fill="#221d28" stroke="#755664"/><g class="turn"><path stroke="#f29aac" stroke-linecap="round" stroke-linejoin="round" d="M-16-10Q-9-24 8-17L17-9M17-19V-9H7M16 10Q9 24-8 17L-17 9M-17 19V9H-7M0-6L5 0 0 6-5 0Z" fill="none" stroke-width="3.5"/></g><text x="58" y="-3" fill="#fff5ef" font-size="33" class="title">Automation</text>
 <text x="58" y="31" fill="#d2c8d7" font-size="26" >Scripts and AI-assisted workflows</text>
 </g><g transform="translate(0 450) scale(0.5636363636363636 1)"><path fill="#66556d" d="M0 10L145 31 230 20 333 35 509 9 658 31 743 24 830 36 970 15 1100 30V42H0Z"/><path fill="#15131c" d="M0 3L205 34 287 29 421 39 606 25 787 38 910 20 955 29 1100 0V42H0Z"/><g class="glow" fill="#ffdaa3"><path d="M120 32h6v3h-6zM131 32h4v3h-4zM137 32h6v3h-6zM902 24h7v3h-7zM914 24h5v3h-5z"/></g></g></g></svg>
