@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="100" viewBox="0 0 900 100" role="img">
+<title>How I work</title>
+<style>
+text{font-family:Arial,'Yu Gothic',sans-serif}
+.title{font-family:Georgia,'Times New Roman',serif}
+@media (prefers-reduced-motion:no-preference){
+ .wind{animation:drift var(--t) linear var(--d) infinite}
+ .turn{animation:turn 18s linear infinite}
+ .float{animation:fly 6s ease-in-out infinite}
+ .glow{animation:glow 5s ease-in-out infinite alternate}
+}
+@keyframes drift{0%{transform:translate(0,-45px) rotate(0deg)}
+ 45%{transform:translate(-85px,var(--mid)) rotate(155deg)}
+ 75%{transform:translate(-80px,var(--low)) rotate(280deg)}
+ 100%{transform:translate(-180px,var(--end)) rotate(400deg)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes fly{50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes glow{from{opacity:.42}to{opacity:.95}}
+</style>
+<defs><linearGradient id="ink" x2="1" y2=".35">
+<stop stop-color="#18151e"/><stop offset=".65" stop-color="#29232f"/><stop offset="1" stop-color="#493744"/>
+</linearGradient><radialGradient id="halo"><stop stop-color="#ffdabe" stop-opacity=".45"/><stop offset="1" stop-color="#ffdcba" stop-opacity="0"/></radialGradient>
+<clipPath id="frame"><rect width="900" height="100" rx="14"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect width="100%" height="100%" fill="url(#ink)"/>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+ .rise{animation:rise 1s ease-out both}
+ .thread{animation:pass 12s ease-in-out infinite}
+ .spark{animation:shine 5s ease-in-out var(--delay,0s) infinite}
+ .caret{animation:shine 2.8s ease-in-out infinite}
+}
+@keyframes rise{from{opacity:.55;transform:translateY(6px)}}
+@keyframes pass{0%,20%{stroke-dashoffset:150}80%,100%{stroke-dashoffset:-1150}}
+@keyframes shine{0%,100%{opacity:.22}50%{opacity:1}}
+</style><g transform="translate(57 50)">
+<circle class="glow" r="77" fill="url(#halo)"/><circle r="24" stroke="#ead0a7" opacity=".6" fill="none"/>
+<path fill="#ffe5c7" d="M0-24A24 24 0 0 0 0 24Z"/></g><g class="spark" fill="#ead0a7" style="--delay:-1s" transform="translate(92 26) scale(0.76)"><path d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12Z"/></g><g class="spark" fill="#ead0a7" style="--delay:-2s" transform="translate(27 71) scale(0.51)"><path d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12Z"/></g><g class="rise"><text x="120" y="67" fill="#fff5ef" font-size="48" class="title">How I work</text>
+</g><text x="864" y="62" fill="#ead0a7" font-size="29" text-anchor="end" letter-spacing="5">制作の流れ</text>
+<path d="M36 90H864" stroke="#c7a6b8" opacity=".32"/>
+<path class="thread" d="M36 90H864" stroke="#ead0a7" stroke-width="2" stroke-dasharray="90 1600" opacity=".75"/><path d="M605 100L702 72 732 81 798 68 900 88V100Z" fill="#130f19" opacity=".38"/><g transform="translate(356 0)"><g class="wind" transform="translate(0 29)" style="--t:16s;--d:-10s;--mid:43px;--low:76px;--end:150px">
+<path transform="scale(0.51)" d="M-12 5Q-4-10 10-7L8-4 12-4Q8 8-12 5" fill="#bf647f" opacity=".84"/></g></g><g transform="translate(121 0)"><g class="wind" transform="translate(0 56)" style="--t:19s;--d:-65s;--mid:43px;--low:76px;--end:150px">
+<path transform="scale(0.29)" d="M-12 5Q-4-10 10-7L8-4 12-4Q8 8-12 5" fill="#f29aac" opacity=".84"/></g></g></g></svg>
