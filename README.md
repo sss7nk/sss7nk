@@ -1,23 +1,27 @@
 <img width="100%" src="./assets/moon.svg" alt="SSS7NK — a silver-haired swordswoman above the rooftops on a moonlit night">
 
-<h3 align="center"><img width="100%" src="./assets/welcome.svg" alt="Hi, I’m sss7nk."></h3>
-
-<p align="center"><strong>I’m an independent developer.</strong><br>
-I like figuring out what makes a multiplayer game fun with friends, or how a desktop tool can save a few clicks every day.</p>
+<h3 align="center">
+  <picture>
+    <source media="(max-width: 650px), (min-width: 768px) and (max-width: 940px)" srcset="./assets/welcome-narrow.svg">
+    <img width="100%" src="./assets/welcome.svg" alt="Hi, I’m sss7nk. I’m an independent developer. I like figuring out what makes a multiplayer game fun with friends, or how a desktop tool can save a few clicks every day.">
+  </picture>
+</h3>
 
 <picture>
   <source media="(max-width: 650px), (min-width: 768px) and (max-width: 940px)" srcset="./assets/focus-narrow.svg">
-  <img width="100%" src="./assets/focus.svg" alt="I explore multiplayer game design, desktop software, Windows customization, web development, UI/UX, automation and AI-assisted development.">
+  <img width="100%" src="./assets/focus.svg" alt="I explore multiplayer game design and prototyping in Unity, desktop software, Windows customization, web development, UI/UX, automation and AI-assisted development.">
 </picture>
 
-<h3 align="center"><img width="100%" src="./assets/process.svg" alt="How I work"></h3>
-
-<p align="center">I sketch interfaces, build prototypes and test how they feel to use.<br>
-I use <strong>ChatGPT and Codex</strong> to explore alternatives, review code and work through bugs.</p>
+<h3 align="center">
+  <picture>
+    <source media="(max-width: 650px), (min-width: 768px) and (max-width: 940px)" srcset="./assets/process-narrow.svg">
+    <img width="100%" src="./assets/process.svg" alt="How I work. I sketch interfaces, build prototypes and test how they feel to use. I use ChatGPT and Codex to explore alternatives, review code and work through bugs.">
+  </picture>
+</h3>
 
 <picture>
   <source media="(max-width: 650px), (min-width: 768px) and (max-width: 940px)" srcset="./assets/kit-narrow.svg">
-  <img width="100%" src="./assets/kit.svg" alt="Languages — C#, TypeScript, JavaScript, PowerShell, HTML5 and CSS3. Tools — Git, GitHub, Vite, pnpm, Playwright and GitHub Actions.">
+  <img width="100%" src="./assets/kit.svg" alt="Languages used or studied — C#, C++, Python, TypeScript, JavaScript, PowerShell, HTML5 and CSS3. Desktop — .NET, WPF, SQLite and Electron. Web — React, Node.js, Vite and pnpm. Development — Git, GitHub, GitHub Actions and Playwright. AI tools — ChatGPT and Codex. Planned experiment — Telegram bots with Python.">
 </picture>
 
 <h3 align="center"><img width="100%" src="./assets/projects.svg" alt="Selected public projects"></h3>
@@ -41,8 +45,22 @@ I use <strong>ChatGPT and Codex</strong> to explore alternatives, review code an
 
 <img width="100%" src="./assets/activity.svg" alt="Public GitHub activity. Blossoms mark my commits on the default branches of my public repositories over 15 weeks. The lanterns and language breakdown below cover only SenkifyMH and Telegram Wrapped.">
 
-<p align="center"><sub>Blossoms track my public commits, including this profile, across 15 weeks.<br>
-Lanterns and code shares cover only the two apps above. Languages are measured in bytes.<br>
-<a href="https://github.com/sss7nk/sss7nk/blob/main/DESIGN.md#activity">How the numbers are calculated</a></sub></p>
+<details>
+<summary>Profile in plain text · How the charts work</summary>
+
+**Hi, I’m sss7nk.** I’m an independent developer. I like figuring out what makes a multiplayer game fun with friends, or how a desktop tool can save a few clicks every day.
+
+**What I build** — Multiplayer game prototypes in Unity, Windows apps and customizations, web interfaces and automation scripts.
+
+**How I work** — I sketch interfaces, build prototypes and test how they feel to use. I use ChatGPT and Codex to explore alternatives, review code and work through bugs.
+
+- **Languages I use or have studied** — C#, C++, Python, TypeScript, JavaScript, PowerShell, HTML5 and CSS3.
+- **Desktop and web** — .NET, WPF, SQLite, Electron, React, Node.js, Vite and pnpm.
+- **Development** — Git, GitHub, GitHub Actions and Playwright.
+- **Next experiment** — Telegram bots with Python.
+
+**Reading the charts** — Blossoms track my public commits over 15 weeks, including this profile. Lanterns and language shares cover only the selected apps above. Languages are measured in bytes. [Calculation details](https://github.com/sss7nk/sss7nk/blob/main/DESIGN.md#activity)
+
+</details>
 
 <img width="100%" src="./assets/dusk.svg" alt="またね — See you again.">

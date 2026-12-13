@@ -4,7 +4,7 @@ The palette follows the hair ribbon and the mountain silhouettes. The small red 
 
 ## Editing
 
-- **Moon phases and toolkit** - edit src/chapters.py and run `python -B src/chapters.py`. Keep the alternate text in README.md in sync. The first, half and full moons mark the three chapters. The panel switches to three columns on phones and beside a wide GitHub sidebar.
+- **Moon phases and toolkit** — edit `chapter()`, `LANGUAGES` and `GROUPS` in src/chapters.py and run `python -B src/chapters.py`. Add new language marks in `icon()`. Rows expand automatically. Phones use four languages per row and two tool groups per row. Keep the alternate text and the plain text section in README.md in sync.
 
 - **Development areas** — edit the labels and drawings in src/focus.py and run `python -B src/focus.py`. The two layouts use the same content. The stack in README.md describes tools used across projects. The language chart only describes the linked public code.
 
@@ -12,6 +12,10 @@ The palette follows the hair ribbon and the mountain silhouettes. The small red 
 - **Illustrations** — src/cel.jpg is the 3:1 banner and src/portrait.jpg is the separate square avatar. Both were generated for this profile. Upload the portrait in GitHub profile settings when changing it.
 - **Motion and cards** — edit src/art.py and run `python -B src/art.py` from the repository root. Commit the regenerated files in assets. Realign the moon glow if you change the composition. Wide and narrow project cards are generated together. Motion respects reduced-motion settings.
 - **Stats** — run `python -B src/activity.py` with internet access or use the Moonlight workflow on main. Python 3.10+ and its standard library are sufficient.
+
+## Adding a project
+
+The calendar picks up new public, owned, non-fork repositories automatically. To feature another app, duplicate a linked picture in README.md and point both image sizes at its artwork. To include it in the lower chart, add its exact public repository name once to `PROJECTS` in src/activity.py. The app count is automatic. Update the chart description and the list below. The workflow refreshes on changes to that script.
 
 ## Activity
 
