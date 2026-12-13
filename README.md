@@ -1,45 +1,36 @@
-<img width="100%" src="./assets/moon.svg" alt="SSS7NK — a silver-haired swordswoman above the rooftops on a moonlit night">
-
-<h3 align="center">
+<p align="center">
+  <img width="100%" src="./assets/moon.svg" alt="SSS7NK — a silver-haired swordswoman above the rooftops on a moonlit night"><br>
   <picture>
-    <source media="(max-width: 650px), (min-width: 768px) and (max-width: 940px)" srcset="./assets/welcome-narrow.svg">
-    <img width="100%" src="./assets/welcome.svg" alt="Hi, I’m sss7nk. I’m an independent developer. I like figuring out what makes a multiplayer game fun with friends, or how a desktop tool can save a few clicks every day.">
-  </picture>
-</h3>
-
-<picture>
+  <source media="(max-width: 650px), (min-width: 768px) and (max-width: 940px)" srcset="./assets/welcome-narrow.svg">
+  <img width="100%" src="./assets/welcome.svg" alt="Hi, I’m sss7nk. I’m an independent developer. I like figuring out what makes a multiplayer game fun with friends, or how a desktop tool can save a few clicks every day.">
+  </picture><br>
+  <picture>
   <source media="(max-width: 650px), (min-width: 768px) and (max-width: 940px)" srcset="./assets/focus-narrow.svg">
   <img width="100%" src="./assets/focus.svg" alt="I explore multiplayer game design and prototyping in Unity, desktop software, Windows customization, web development, UI/UX, automation and AI-assisted development.">
-</picture>
-
-<h3 align="center">
+  </picture><br>
   <picture>
-    <source media="(max-width: 650px), (min-width: 768px) and (max-width: 940px)" srcset="./assets/process-narrow.svg">
-    <img width="100%" src="./assets/process.svg" alt="How I work. I sketch interfaces, build prototypes and test how they feel to use. I use ChatGPT and Codex to explore alternatives, review code and work through bugs.">
-  </picture>
-</h3>
-
-<picture>
+  <source media="(max-width: 650px), (min-width: 768px) and (max-width: 940px)" srcset="./assets/process-narrow.svg">
+  <img width="100%" src="./assets/process.svg" alt="How I work. I sketch interfaces, build prototypes and test how they feel to use. I use ChatGPT and Codex to explore alternatives, review code and work through bugs.">
+  </picture><br>
+  <picture>
   <source media="(max-width: 650px), (min-width: 768px) and (max-width: 940px)" srcset="./assets/kit-narrow.svg">
   <img width="100%" src="./assets/kit.svg" alt="Languages used or studied — C#, C++, Python, TypeScript, JavaScript, PowerShell, HTML5 and CSS3. Desktop — .NET, WPF, SQLite and Electron. Web — React, Node.js, Vite and pnpm. Development — Git, GitHub, GitHub Actions and Playwright. AI tools — ChatGPT and Codex. Planned experiment — Telegram bots with Python.">
-</picture>
-
-<h3 align="center"><img width="100%" src="./assets/projects.svg" alt="Selected public projects"></h3>
-
-<p>
-  <a href="https://github.com/sss7nk/SenkifyMH">
-    <picture>
-      <source media="(max-width: 650px)" srcset="./assets/music-narrow.svg">
-      <img width="100%" src="./assets/music.svg" alt="SenkifyMH — a local Windows player with a compact overlay. C#, .NET, WPF and SQLite.">
-    </picture>
-  </a>
+  </picture>
 </p>
-<p>
+
+<p align="center">
+  <img width="100%" src="./assets/projects.svg" alt="Selected public projects"><br>
+  <a href="https://github.com/sss7nk/SenkifyMH">
+  <picture>
+  <source media="(max-width: 650px), (min-width: 768px) and (max-width: 940px)" srcset="./assets/music-narrow.svg">
+  <img width="100%" src="./assets/music.svg" alt="SenkifyMH — a local Windows player with a compact overlay. C#, .NET, WPF and SQLite.">
+  </picture>
+  </a><br>
   <a href="https://github.com/sss7nk/Telegram-Wrapped">
-    <picture>
-      <source media="(max-width: 650px)" srcset="./assets/stories-narrow.svg">
-      <img width="100%" src="./assets/stories.svg" alt="Telegram Wrapped — animated recaps from chat exports. TypeScript, React and Electron.">
-    </picture>
+  <picture>
+  <source media="(max-width: 650px), (min-width: 768px) and (max-width: 940px)" srcset="./assets/stories-narrow.svg">
+  <img width="100%" src="./assets/stories.svg" alt="Telegram Wrapped — animated recaps from chat exports. TypeScript, React and Electron.">
+  </picture>
   </a>
 </p>
 
