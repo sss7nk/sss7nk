@@ -54,7 +54,7 @@ def account(today):
         except HTTPError as err:
             if err.code != 409 or repo['size'] != 0:
                 raise
-    if repos < 3:
+    if not repos:
         raise ValueError('Incomplete public repository list')
     # Keep a whole-week grid so the bot never commits a daily timestamp.
     return start,counts,repos,start+timedelta(days=104)
@@ -106,10 +106,14 @@ def calendar(start,counts,repos,end):
 
 
 def collect():
+    if not PROJECTS or len(PROJECTS) != len(set(PROJECTS)):
+        raise ValueError('Select distinct public projects')
     languages = Counter()
     hours = [0]*8
     releases = 0
     for name in PROJECTS:
+        if not re.fullmatch(r'[A-Za-z0-9_.-]+', name) or name in ('.','..','sss7nk'):
+            raise ValueError('Check project name')
         path = 'repos/sss7nk/'+name
         repo = public(path)
         if repo['visibility'] != 'public' or repo['full_name'] != 'sss7nk/'+name:
@@ -130,7 +134,8 @@ def render(languages,hours,releases,overview):
     center = 'text-anchor="middle"'
     chart = txt(32,55,'Selected projects',39,MILK,'class="title"')
     chart += txt(726,52,'活動記録',23,ROSE,'text-anchor="end" letter-spacing="3"')
-    chart += txt(32,100,f'{sum(hours)} commits   ·   {releases} releases incl. previews   ·   2 apps',25,SOFT)
+    units = 'app' if len(PROJECTS)==1 else 'apps'
+    chart += txt(32,100,f'{sum(hours)} commits   ·   {releases} releases incl. previews   ·   {len(PROJECTS)} {units}',25,SOFT)
     chart += txt(32,155,'Commits by hour',27,GOLD)+txt(726,155,'3-hour intervals  /  UTC',22,SOFT,'text-anchor="end"')
     chart += '<path d="M0 173 Q380 216 760 173" stroke="#997a84" fill="none" stroke-width="2"/>'
     for i,n in enumerate(hours):
