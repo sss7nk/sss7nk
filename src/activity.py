@@ -64,7 +64,7 @@ def calendar(start,counts,repos,end):
     span = f'{start:%d %b} – {end:%d %b %Y}'
     mid = 'text-anchor="middle"'
     right = 'text-anchor="end"'
-    art = txt(32,54,'Public GitHub activity',40,MILK,'class="title"')
+    art = txt(32,57,'Public GitHub activity',49,MILK,'class="title"')
     art += txt(726,51,'活動暦',24,ROSE,right+' letter-spacing="3"')
     art += txt(32,97,'Owned repositories · no forks',23,SOFT)
     art += txt(726,97,span,23,GOLD,right)
@@ -132,7 +132,7 @@ def collect():
 
 def render(languages,hours,releases,overview):
     center = 'text-anchor="middle"'
-    chart = txt(32,55,'Selected projects',39,MILK,'class="title"')
+    chart = txt(32,57,'Selected projects',49,MILK,'class="title"')
     chart += txt(726,52,'活動記録',23,ROSE,'text-anchor="end" letter-spacing="3"')
     units = 'app' if len(PROJECTS)==1 else 'apps'
     chart += txt(32,100,f'{sum(hours)} commits   ·   {releases} releases incl. previews   ·   {len(PROJECTS)} {units}',25,SOFT)
@@ -144,11 +144,15 @@ def render(languages,hours,releases,overview):
         color = '#b24560' if n else '#342c39'
         chart += f'<g transform="translate({x} {y})"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/>'
         if n:
-            chart += f'<circle class="glow" style="animation-delay:-{i}s" cy="46" r="52" opacity="{round(.25+.75*n/max(hours),2)}" fill="url(#halo)"/>'
+            chart += f'<circle class="lantern" style="animation-delay:-{i*1.3:.1f}s" cy="46" r="64" opacity="{round(.25+.75*n/max(hours),2)}" fill="url(#halo)"/>'
         chart += f'<rect x="-29" y="12" width="58" height="66" rx="23" fill="{color}" stroke="#977484"/>'
+        if n:
+            chart += f'<ellipse class="lantern" style="animation-delay:-{i*1.3:.1f}s" cy="43" rx="29" ry="31" fill="url(#halo)"/>'
+        chart += '<path d="M-21 20Q0 24 21 20M-27 28Q0 33 27 28M-27 62Q0 57 27 62M-21 70Q0 66 21 70" fill="none" stroke="#31182c" opacity=".48" stroke-width="1.5"/>'
+        chart += '<path d="M0 80v8m-3 5 3-7 3 7" fill="none" stroke="#dba88f" stroke-width="2"/>'
         chart += '<path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/>'
         chart += txt(0,55,n,28,MILK if n else '#b4a8ba',center)+'</g>'
-        chart += txt(x,314,f'{3*i:02}',23,SOFT,center)
+        chart += txt(x,321,f'{3*i:02}',23,SOFT,center)
     chart += txt(32,375,'Languages by code size',27,GOLD)
     top = languages.most_common(4)
     if len(languages)>4:

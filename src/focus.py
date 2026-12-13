@@ -1,4 +1,5 @@
 """Draw the four disciplines as a single moonlit landscape."""
+from valley import rail
 from art import write, txt, MILK, ROSE, SOFT, GOLD
 from chapters import MOTION, star, rule
 
@@ -15,13 +16,13 @@ AREAS = [
 
 
 def focus(narrow=False):
-    width,height = (620,492) if narrow else (1100,310)
+    width,height = (640,592) if narrow else (1100,386)
     body = MOTION + f'<circle class="glow" cx="{width-80}" cy="32" r="143" fill="url(#halo)"/>'
-    body += txt(35,51,'What I build',39,MILK,'class="title"')
-    body += txt(width-34,47,'開発分野',22,GOLD,'letter-spacing="4" text-anchor="end"')
-    body += rule(width,72)
+    body += txt(35,65,'What I build',54,MILK,'class="title"')
+    body += txt(width-34,58,'開発分野',22,GOLD,'letter-spacing="4" text-anchor="end"')
+    body += rule(width,91)
     for i,(name,desc,path) in enumerate(AREAS):
-        x,y = (68,126+93*i) if narrow else (72+533*(i%2),133+98*(i//2))
+        x,y = (73,154+102*i) if narrow else (75+527*(i%2),160+100*(i//2))
         body += f'<g transform="translate({x} {y})">'
         tint = [ROSE,GOLD,'#cfbce6',ROSE][i]
         body += '<circle r="35" fill="#221d28" stroke="#755664"/>'
@@ -31,15 +32,13 @@ def focus(narrow=False):
             body += '<circle class="tap" cx="16" cy="-4" r="5" fill="#ffdbbb"/>'
         body += '</g>'
         if i==1:
-            body += '<path d="M-4-3h19v10H-4Z" fill="#ead0a7" opacity=".27"/>'
+            body += '<path d="M-4-3h19v10H-4Z" fill="#ead0a7" opacity=".55" class="pane"/>'
         if i==2:
             body += star(25,-22,.65,2)
         body += txt(58,-3,name,33 if narrow else 31,MILK,'class="title"')
-        body += txt(58,31,desc,26 if narrow else 23,SOFT)
+        body += txt(58,33,desc,26 if narrow else 24,SOFT)
         body += '</g>'
-    body += f'<g transform="translate(0 {height-42}) scale({width/1100} 1)">'
-    body += '<path fill="#66556d" d="M0 10L145 31 230 20 333 35 509 9 658 31 743 24 830 36 970 15 1100 30V42H0Z"/><path fill="#15131c" d="M0 3L205 34 287 29 421 39 606 25 787 38 910 20 955 29 1100 0V42H0Z"/>'
-    body += '<g class="glow" fill="#ffdaa3"><path d="M120 32h6v3h-6zM131 32h4v3h-4zM137 32h6v3h-6zM902 24h7v3h-7zM914 24h5v3h-5z"/></g></g>'
+    body += rail(width,height)
     write('focus-narrow.svg' if narrow else 'focus.svg',width,height,'What I build',body)
 
 

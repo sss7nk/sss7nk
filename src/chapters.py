@@ -1,21 +1,28 @@
 """Small lunar vignettes and the two layouts of the developer's toolkit."""
+import valley
 from art import write, txt, petals, MILK, ROSE, GOLD, SOFT
 
 MID = 'text-anchor="middle"'
 END = 'text-anchor="end"'
-MOTION = """<style>
+MOTION = valley.MOTION + """<style>
 @media (prefers-reduced-motion:no-preference) {
  .rise{animation:rise 1s ease-out both}
  .thread{animation:pass 12s ease-in-out infinite}
  .spark{animation:shine 5s ease-in-out var(--delay,0s) infinite}
- .mist{animation:mist 16s ease-in-out infinite alternate}
- .caret{animation:write 8s steps(6) infinite}
- .trace{animation:trace 8s steps(6) infinite}
- .tilt{animation:tilt 9s ease-in-out infinite}
- .cycle{animation:cycle 13s ease-in-out var(--delay,0s) infinite}
- .tap{animation:tap 9s ease-in-out infinite}
+ .halo{animation:bead 11.2s ease-in-out var(--delay,0s) infinite}
+ .flight{animation:plane 6s ease-in-out infinite}
+ .cycleIcon{animation:lift 11.2s ease-in-out var(--delay,0s) infinite}
+ .pane{animation:pane 6.2s ease-in-out infinite}
+ .caret{animation:write 5.6s steps(6) infinite}
+ .trace{animation:trace 5.6s steps(6) infinite}
+ .tilt{animation:tilt 6s ease-in-out infinite}
+ .cycle{animation:cycle 11.2s ease-in-out var(--delay,0s) infinite}
+ .tap{animation:tap 6s ease-in-out infinite}
 }
-@keyframes mist{to{transform:translateX(42px)}}
+@keyframes lift{0%,21%,100%{transform:translateY(0)}9%{transform:translateY(-5px)}}
+@keyframes plane{0%,100%{transform:translate(0,0)}42%{transform:translate(12px,-7px) rotate(-8deg)}70%{transform:translate(8px,2px) rotate(4deg)}}
+@keyframes bead{0%,24%,100%{opacity:0}10%{opacity:1;transform:rotate(150deg)}23%{transform:rotate(280deg)}}
+@keyframes pane{0%,100%{transform:scaleX(.26)}50%{transform:scaleX(1)}}
 @keyframes write{0%,20%{transform:translateX(-84px)}53%,92%{transform:translateX(0)}}
 @keyframes trace{0%,20%{stroke-dashoffset:84}53%,92%{stroke-dashoffset:0}}
 @keyframes tilt{0%,62%,100%{transform:rotate(0)}71%{transform:rotate(-12deg)}82%{transform:rotate(8deg)}}
@@ -45,8 +52,8 @@ def heading(file, label, jp, phase):
 <circle class="glow" r="77" fill="url(#halo)"/><circle r="24" stroke="{GOLD}" opacity=".6" fill="none"/>
 <path fill="#ffe5c7" d="{shape}"/></g>'''
     body += star(92,26,.76,phase)+star(27,71,.51,2)
-    body += '<g class="rise">'+txt(120,67,label,54 if not phase else 48,MILK,'class="title"')+'</g>'
-    body += txt(864,62,jp,29,GOLD,END+' letter-spacing="5"')
+    body += '<g class="rise">'+txt(113,65,label,58,MILK,'class="title"')+'</g>'
+    body += txt(864,60,jp,25,GOLD,END+' letter-spacing="5"')
     body += rule(900,90)
     body += '<path d="M605 100L702 72 732 81 798 68 900 88V100Z" fill="#130f19" opacity=".38"/>'
     body += petals(900,100,2,.52)
@@ -90,83 +97,66 @@ GROUPS = [
 
 def chapter(process, small):
     w = 640 if small else 1080
-    h = (352 if process else 335) if small else (263 if process else 246)
+    h = (400 if process else 396) if small else (284 if process else 280)
     title = 'How I work' if process else 'Hi, I’m sss7nk.'
     jp = '制作の流れ' if process else 'ようこそ'
     body = MOTION
     if process:
-        # A half moon and a six-step line of code on translucent tracing paper.
-        body += '<path fill="#392f4b" opacity=".3" d="M0 0H1080L770 263H0Z"/>'
-        scale = .42 if small else 1
-        x,y = (498,22) if small else (818,55)
-        body += f'<g transform="translate({x} {y}) scale({scale})">'
-        body += '''<circle cx="130" cy="68" r="127" fill="url(#halo)"/>
-<circle cx="130" cy="68" r="85" fill="none" stroke="#b48b9e" stroke-dasharray="3 7"/>
-<path d="M130-4a72 72 0 0 0 0 144Z" fill="#edc9a7" opacity=".8"/>
-<rect x="7" y="12" width="207" height="128" rx="14" fill="#1e1928" fill-opacity=".92" stroke="#b692a2"/>
-<g fill="none" stroke-width="6" stroke-linecap="round">
-<path stroke="#ec98ab" d="M30 38h33M44 62H85M30 114h14"/>
-<path stroke="#c3acd9" d="M79 38h65M101 62h19"/>
-<path stroke="#f4e3d7" d="M158 38h30M136 62h28"/>
-<path class="trace" stroke="#efd0a0" stroke-dasharray="84 84" d="M60 88h84"/>
-<path class="caret" stroke="#f8d7a9" stroke-width="3" d="M154 80v16"/></g></g>'''
+        body += valley.study(small)
         lines = (['I sketch interfaces, build prototypes and', 'test how they feel to use. I use ChatGPT',
                   'and Codex to explore alternatives, review','code and work through bugs.'] if small else
                  ['I sketch interfaces, build prototypes and test how they', 'feel to use. I use ChatGPT and Codex to explore',
                   'alternatives, review code and work through bugs.'])
         if small:
-            body += txt(35,104,jp,21,ROSE,'letter-spacing="4"')
+            body += txt(38,128,jp,24,ROSE,'letter-spacing="4"')
         for j,line in enumerate(lines):
-            body += txt(35,(159+46*j) if small else (125+42*j),line,28 if small else 27,MILK)
+            body += txt(35,(202+47*j) if small else (139+45*j),line,28 if small else 27,MILK)
     else:
-        # Distant clouds, a crescent and a quiet strip of hills.
-        x,y = (548,63) if small else (944,106)
-        body += f'<g transform="translate({x} {y}) scale({.59 if small else 1})">'
-        body += '''<circle class="glow" r="137" fill="url(#halo)"/>
-<circle r="63" stroke="#e9c399" stroke-opacity=".35" fill="none"/>
-<path fill="#fee4c6" d="M12-62A63 63 0 1 0 61 14A60 60 0 0 1 12-62Z"/>
-<g class="mist" fill="#dbb6c8" opacity=".62"><path d="M-180 31Q-120 26-95 20Q-66 16-43 24L69 31ZM-13-19Q18-25 34-24Q52-33 86-27L147-19Z"/></g>'''
-        body += star(-97,-43,.9,2)+star(84,46,.65,1)+'</g>'
-        body += f'<path transform="translate(0 {h}) scale({w/1080:.3f} {0.35 if small else 1})" d="M0 0L175-13 365-6 607-28 698-18 900-63 942-54 1015-72 1080-56V0Z" fill="#796078" opacity=".6"/>'
-        body += f'<path transform="translate(0 {h}) scale({w/1080:.3f} {0.35 if small else 1})" d="M0-12L246-4 421-14 701-4 810-30 896-21 1080-50V0H0Z" fill="#17131d"/>'
-        lines = (['I like figuring out what makes a multiplayer', 'game fun with friends, or how a desktop', 'tool can save a few clicks every day.'] if small else
-                 ['I like figuring out what makes a multiplayer game fun with', 'friends, or how a desktop tool can save a few clicks every day.'])
-        body += txt(35,152 if small else 119,'I’m an independent developer.',29 if small else 28,GOLD,'font-weight="bold"')
+        body += valley.bay(small)
+        if not small:
+            body += star(743,49,.78,1)+star(851,23,.57,3)+star(994,66,.68,2)
+        lines = (['I like figuring out what makes a', 'multiplayer game fun with',
+                  'friends, or how a desktop tool', 'can save a few clicks every day.'] if small else
+                 ['I like figuring out what makes a multiplayer game',
+                  'fun with friends, or how a desktop tool can save',
+                  'a few clicks every day.'])
+        body += txt(38,187 if small else 132,'I’m an independent developer.',29 if small else 28,GOLD,'font-weight="bold"')
         for j,line in enumerate(lines):
-            body += txt(35,(204+43*j) if small else (162+37*j),line,28 if small else 26,MILK)
+            body += txt(38,(235+42*j) if small else (174+37*j),line,28 if small else 26,MILK)
         if small:
-            body += txt(35,104,jp,21,ROSE,'letter-spacing="4"')
-    body += '<g class="rise">'+txt(34,66,title,51,MILK,'class="title"')+'</g>'
+            body += txt(38,128,jp,24,ROSE,'letter-spacing="4"')
+    body += '<g class="rise">'+txt(35,80,title,67 if small else 72,MILK,'class="title"')+'</g>'
     if not small:
-        body += txt(405 if not process else 347,60,jp,24,ROSE,'letter-spacing="5"')
+        body += txt(469 if not process else 403,69,jp,24,ROSE,'letter-spacing="5"')
     file = 'process' if process else 'welcome'
     write(file+('-narrow' if small else '')+'.svg',w,h,title,body)
 
 
 def kit(small):
     w,cols = (640,4) if small else (1120,8)
-    block = 133 if small else 122
-    y = 114 + block*((len(LANGUAGES)+cols-1)//cols)
+    block = 146 if small else 142
+    y = 155 + block*((len(LANGUAGES)+cols-1)//cols)
     groups = 2 if small else 4
-    row = 153 if small else 142
-    tail = y+74+row*((len(GROUPS)+groups-1)//groups)
+    row = 168 if small else 155
+    tail = y+88+row*((len(GROUPS)+groups-1)//groups)
     h = tail+(114 if small else 79)
-    body = MOTION + txt(35,52,'Languages',40,MILK,'class="title"')
-    body += txt(w-34,48,'開発言語',23,GOLD,END+' letter-spacing="4"')
-    body += txt(35,91,'Languages I use or have studied',25,SOFT)
+    body = MOTION + txt(35,64,'Languages',55,MILK,'class="title"')
+    body += txt(w-34,57,'開発言語',23,GOLD,END+' letter-spacing="4"')
+    body += txt(35,112,'Languages I use or have studied',25,SOFT)
     for i,name in enumerate(LANGUAGES):
         x = round((i%cols+.5)*(w-24)/cols)+12
-        cy = 145+i//cols*block
+        cy = 182+i//cols*block
         color = [ROSE,'#c6b6e4',GOLD,MILK][i%4]
         body += f'<g transform="translate({x} {cy})"><circle r="37" fill="#1e1925" stroke="#735363"/>'
-        body += f'<circle class="cycle" style="--delay:-{(8-i)*1.6:.1f}s" r="45" opacity=".15" fill="url(#halo)"/>'
-        body += icon(name,color)+txt(0,73,name,25 if small else 23,MILK,MID)+'</g>'
+        body += f'<g style="--delay:-{(8-i)*1.4:.1f}s"><path class="halo" d="M-39-17a42.5 42.5 0 0 1 77 0" fill="none" stroke="{color}" stroke-width="3" opacity="0"/><g class="cycleIcon">'
+        body += f'<circle class="cycle" style="--delay:-{(8-i)*1.4:.1f}s" r="45" opacity=".15" fill="url(#halo)"/>'
+        body += icon(name,color)+'</g></g>'+txt(0,79,name,25 if small else 23,MILK,MID)+'</g>'
     body += rule(w,y-7)
-    body += txt(35,y+46,'Tools & frameworks',38,MILK,'class="title"')
-    body += txt(w-34,y+44,'開発環境',23,GOLD,END+' letter-spacing="4"')
+    body += txt(35,y+57,'Tools & frameworks',49 if small else 53,MILK,'class="title"')
+    body += txt(w-34,y+52,'開発環境',23,GOLD,END+' letter-spacing="4"')
     for i,(name,first,second,path) in enumerate(GROUPS):
         x = round((i%groups)*(w-40)/groups)+35
-        top = y+94+(i//groups)*row
+        top = y+116+(i//groups)*row
         color = [GOLD,'#cab6e4',MILK,ROSE][i%4]
         body += f'<g transform="translate({x} {top})">'
         body += f'<g transform="translate(20 -9) scale(.8)" fill="none" stroke="{color}" stroke-width="3.3" stroke-linejoin="round">'
@@ -174,12 +164,13 @@ def kit(small):
             body += '<g class="turn"><circle r="4" fill="#cab6e4"/>'+''.join(f'<ellipse rx="25" ry="10" transform="rotate({a})"/>' for a in (0,60,120))+'</g>'
         else:
             body += f'<path d="{path}"/>'
-        body += '</g>'+txt(54,0,name,31 if small else 29,color,'class="title"')
-        body += txt(0,43,first,26 if small else 24,MILK)+txt(0,79,second,26 if small else 24,SOFT)+'</g>'
+        body += '</g>'+txt(51,0,name,30 if small else 29,color,'class="title"')
+        body += txt(0,43,first,26 if small else 24,MILK)+txt(0,81,second,26 if small else 24,SOFT)+'</g>'
     body += f'<rect y="{tail-9}" width="{w}" height="124" fill="#18141e" opacity=".63"/>'
-    body += f'<path transform="translate(36 {tail+31})" d="M0 0L45-16 37 18 21 6 13 14 13 3 35-10 10 5Z" fill="{ROSE}"/>'
+    body += f'<defs><pattern id="sea" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 28a28 28 0 0 1 56 0M6 28a22 22 0 0 1 44 0M12 28a16 16 0 0 1 32 0M18 28a10 10 0 0 1 20 0" stroke="#cf9bad" fill="none" stroke-width="1.7"/></pattern></defs><rect x="{w-(126 if small else 304)}" y="{tail-9}" width="310" height="132" opacity=".29" fill="url(#sea)"/>'
+    body += f'<g transform="translate(32 {tail+31})"><path class="flight" d="M0 0L45-16 37 18 21 6 13 14 13 3 35-10 10 5Z" fill="{ROSE}"/></g>'
     body += txt(101,tail+39,'Next experiment',26,ROSE,'font-weight="bold"')
-    body += txt(101 if small else 346,tail+(79 if small else 39),'Telegram bots with Python',27,MILK)
+    body += txt(101 if small else 356,tail+(79 if small else 39),'Telegram bots with Python',27,MILK)
     write('kit-narrow.svg' if small else 'kit.svg',w,h,'Languages, tools and frameworks',body)
 
 

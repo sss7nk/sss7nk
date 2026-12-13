@@ -3,6 +3,7 @@ from pathlib import Path
 from base64 import b64encode
 from random import Random
 from html import escape
+from lettering import LINES
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets'
@@ -26,9 +27,24 @@ text{font-family:Arial,'Yu Gothic',sans-serif}
 @keyframes glow{from{opacity:.42}to{opacity:.95}}
 """
 def write(name,w,h,label,body):
+    styles = STYLE
+    if name != 'moon.svg':
+        styles += """
+text{font-family:'Segoe UI',Arial,'Yu Gothic',sans-serif}
+.title{font-family:Georgia,'Yu Mincho',serif}
+.jp{font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif CJK JP',serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+ .haze{animation:move 11s ease-in-out infinite alternate}
+ .lantern{animation:light 3.6s ease-in-out infinite alternate}
+ .ripple{animation:rings 4.6s ease-out infinite}
+}
+@keyframes move{from{transform:translateX(-34px)}to{transform:translateX(42px)}}
+@keyframes light{from{opacity:.13}to{opacity:.95}}
+@keyframes rings{0%{opacity:0;transform:scale(.3)}24%{opacity:.82}100%{opacity:0;transform:scale(1.2)}}
+"""
     data = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">
 <title>{escape(label)}</title>
-<style>{STYLE}</style>
+<style>{styles}</style>
 <defs><linearGradient id="ink" x2="1" y2=".35">
 <stop stop-color="#18151e"/><stop offset=".65" stop-color="#29232f"/><stop offset="1" stop-color="#493744"/>
 </linearGradient><radialGradient id="halo"><stop stop-color="#ffdabe" stop-opacity=".45"/><stop offset="1" stop-color="#ffdcba" stop-opacity="0"/></radialGradient>
@@ -40,6 +56,13 @@ def write(name,w,h,label,body):
 
 
 def txt(x,y,s,size=24,color=MILK,extra=''):
+    if s in LINES and 'class="title"' in extra:
+        width, outline = LINES[s]
+        scale = size/400
+        return (f'<g transform="translate({x} {y}) scale({scale} -{scale})">'
+                f'<title>{escape(s)}</title><path fill="{color}" d="{outline}"/></g>')
+    if any(ord(c) >= 0x3000 for c in str(s)):
+        extra += ' class="jp"'
     return f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" {extra}>{escape(str(s))}</text>\n'
 
 
@@ -87,25 +110,43 @@ def crane():
 
 
 def card(music,small):
-    w,h = (640,252) if small else (1040,218)
-    x = 28 if small else 44
+    w,h = (640,292) if small else (1040,254)
+    x = 34 if small else 36
     title,jp,stack,detail = (
         ('SenkifyMH','音楽','C#   /   .NET   /   WPF   /   SQLite',
          ['A local music player with a','compact Windows overlay.']) if music else
         ('Telegram Wrapped','記録','TypeScript   /   React   /   Electron',
          ['Turn a chat export into a','year of animated stories.']))
-    cx = w-(85 if small else 155)
-    art = f'<g transform="translate({cx} {h//2}) scale({.73 if small else 1})">'
-    art += '<circle r="101" stroke="#c6a4af" stroke-width="1" opacity=".45" fill="none"/>'
-    art += record() if music else crane()
-    art += '</g>'+petals(w,h,5,.57)
-    art += txt(x,41,('01' if music else '02')+'   /   '+jp,22,ROSE,'letter-spacing="3"')
-    art += txt(x,96,title,48 if small else 54,MILK,'class="title"')
-    if small:
-        art += txt(x,142,detail[0],28)+txt(x,177,detail[1],28)
+    cx = w-(103 if small else 155)
+    art = f'<g transform="translate({cx} {h//2}) scale({.78 if small else 1})">'
+    art += '<circle class="glow" r="176" fill="url(#halo)"/>'
+    if music:
+        art += """<style>
+@media(prefers-reduced-motion:no-preference){.sound{animation:beat 1.6s ease-in-out infinite alternate}}
+@keyframes beat{0%{transform:scaleY(.28)}45%{transform:scaleY(1)}78%{transform:scaleY(.38)}100%{transform:scaleY(.77)}}
+</style>"""
+        for i in range(-14 if small else -13,20):
+            height = 12+(i*17)%33
+            art += f'<path class="sound" style="animation-delay:-{(i*57)%38/15:.2f}s" d="M{i*10} -{height}v{2*height}" stroke="#eca2b5" opacity=".54" stroke-width="4" stroke-linecap="round"/>'
+        art += '<circle r="101" stroke="#e1b4a1" stroke-width="1" opacity=".88" fill="#362738"/>'
+        art += record()
+        art += """<path d="M92-70L79-18 50 9" stroke="#ffe0bd" stroke-width="5" fill="none"/>
+<path d="M61 0L45 16" stroke="#cf708a" stroke-width="10"/><circle cx="92" cy="-70" r="11" fill="#382536" stroke="#e7c4a8" stroke-width="4"/>"""
     else:
-        art += txt(x,143,' '.join(detail),28)
-    art += txt(x,h-25,stack,24,GOLD)
+        art += """<circle cy="-11" r="91" fill="none" stroke="#d4abaf" opacity=".55"/>
+<path class="haze" d="M-157-104L-136-106Q-108-120-77-108L-22-105ZM28-66Q74-74 90-73L179-66Z" fill="#ebcad3" opacity=".48"/>
+<g transform="translate(-8 70)" fill="none" stroke="#ffdad5" stroke-width="2">
+<ellipse rx="87" ry="12" opacity=".25"/><ellipse class="ripple" rx="114" ry="17"/>
+<ellipse class="ripple" rx="114" ry="17" style="animation-delay:-2.3s"/></g>"""
+        art += crane()
+    art += '</g>'+petals(w,h,4,.55)
+    art += txt(x,43,('01' if music else '02')+'   /   '+jp,23,ROSE,'letter-spacing="3"')
+    art += txt(x,110,title,51 if small else 65,MILK,'class="title"')
+    if small:
+        art += txt(x,167,detail[0],29)+txt(x,207,detail[1],29)
+    else:
+        art += txt(x,169,' '.join(detail),28)
+    art += txt(x,h-31,stack,25,GOLD)
     art += f'<path d="M{w-50} 47l24-24m-22 0h22v22" stroke="{MILK}" stroke-width="3" fill="none"/>'
     name = 'music' if music else 'stories'
     write(name+('-narrow' if small else '')+'.svg',w,h,title,art)
@@ -114,7 +155,7 @@ def card(music,small):
 def footer():
     body = '''<circle class="glow" cx="746" cy="103" r="209" fill="url(#halo)"/>
 <circle cx="746" cy="103" r="67" fill="#ffe7cc"/>
-<path fill="#efcbcd" opacity=".47" d="M570 95Q657 81 719 93L880 99 746 101ZM721 67Q773 61 800 59L855 65Z"/>
+<path class="haze" fill="#efcbcd" opacity=".55" d="M570 95Q657 81 719 93L880 99 746 101ZM721 67Q773 61 800 59L855 65Z"/>
 <path fill="#8a6e83" d="M259 182L476 124 532 131 631 100 703 126 774 115 878 145 1040 105V222H259Z"/>
 <path fill="#544258" d="M0 139L87 147 168 139 320 163 406 143 533 166 680 133 754 154 848 110 939 129 1040 99V222H0Z"/>
 <path fill="#312638" d="M0 130L137 178 215 160 296 184 422 155 510 181 660 170 715 182 835 154 998 129 1040 137V222H0Z"/>
@@ -130,7 +171,7 @@ def footer():
         if (x-746)**2+(y-103)**2 > 5500:
             body += f'<circle cx="{x}" cy="{y}" r="{rng.choice([1,1.8])}" fill="#f3cfbe" opacity=".65"/>'
     body += txt(48,68,'またね',32,ROSE,'letter-spacing="8"')
-    body += txt(46,125,'See you again.',56,MILK,'class="title"')
+    body += txt(46,132,'See you again.',70,MILK,'class="title"')
     body += petals(1040,222,10,.78)
     write('dusk.svg',1040,222,'またね · See you again',body)
 
