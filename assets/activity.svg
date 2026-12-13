@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="565" viewBox="0 0 760 565" role="img">
-<title>8 commits, 8 releases. TypeScript   45.4%, C#   37.1%, CSS   8.1%, JavaScript   6.1%, Other   3.3%</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="1185" viewBox="0 0 760 1185" role="img">
+<title>18 public commits in the calendar. Selected apps · 8 commits, 8 releases. TypeScript   45.4%, C#   37.1%, CSS   8.1%, JavaScript   6.1%, Other   3.3%</title>
 <style>
 text{font-family:Arial,'Yu Gothic',sans-serif}
 .title{font-family:Georgia,'Times New Roman',serif}
@@ -20,28 +20,51 @@ text{font-family:Arial,'Yu Gothic',sans-serif}
 <defs><linearGradient id="ink" x2="1" y2=".35">
 <stop stop-color="#18151e"/><stop offset=".65" stop-color="#29232f"/><stop offset="1" stop-color="#493744"/>
 </linearGradient><radialGradient id="halo"><stop stop-color="#ffdabe" stop-opacity=".45"/><stop offset="1" stop-color="#ffdcba" stop-opacity="0"/></radialGradient>
-<clipPath id="frame"><rect width="760" height="565" rx="11"/></clipPath></defs>
+<clipPath id="frame"><rect width="760" height="1185" rx="11"/></clipPath></defs>
 <g clip-path="url(#frame)"><rect width="100%" height="100%" fill="url(#ink)"/>
-<text x="32" y="55" fill="#fff5ef" font-size="39" class="title">Project activity</text>
+<text x="32" y="54" fill="#fff5ef" font-size="40" class="title">Public GitHub activity</text>
+<text x="726" y="51" fill="#f29aac" font-size="24" text-anchor="end" letter-spacing="3">活動暦</text>
+<text x="32" y="97" fill="#d2c8d7" font-size="23" >Owned repositories · no forks</text>
+<text x="726" y="97" fill="#ead0a7" font-size="23" text-anchor="end">31 Aug – 13 Dec 2026</text>
+<text x="145" y="165" fill="#fff5ef" font-size="54" text-anchor="middle" class="title">3</text>
+<text x="145" y="200" fill="#d2c8d7" font-size="24" text-anchor="middle">Repositories</text>
+<text x="380" y="165" fill="#fff5ef" font-size="54" text-anchor="middle" class="title">3</text>
+<text x="380" y="200" fill="#d2c8d7" font-size="24" text-anchor="middle">Active days</text>
+<text x="615" y="165" fill="#fff5ef" font-size="54" text-anchor="middle" class="title">18</text>
+<text x="615" y="200" fill="#d2c8d7" font-size="24" text-anchor="middle">My commits</text>
+<path d="M32 225H728" stroke="#705668"/><defs><pattern id="day" width="40" height="34" patternUnits="userSpaceOnUse"><rect x="7" y="4" width="26" height="26" rx="8" fill="#514454"/></pattern></defs><g transform="translate(113 284)"><rect width="600" height="238" fill="url(#day)"/><text x="-15" y="25" fill="#d2c8d7" font-size="22" text-anchor="end">Mon</text>
+<text x="-15" y="93" fill="#d2c8d7" font-size="22" text-anchor="end">Wed</text>
+<text x="-15" y="161" fill="#d2c8d7" font-size="22" text-anchor="end">Fri</text>
+<text x="-15" y="229" fill="#d2c8d7" font-size="22" text-anchor="end">Sun</text>
+<text x="0" y="-18" fill="#d2c8d7" font-size="22" >Aug</text>
+<text x="200" y="-18" fill="#d2c8d7" font-size="22" >Oct</text>
+<text x="360" y="-18" fill="#d2c8d7" font-size="22" >Nov</text>
+<text x="560" y="-18" fill="#d2c8d7" font-size="22" >Dec</text>
+</g><g transform="translate(653 335)"><title>2026-12-01 · 6</title><circle class="glow" r="32" fill="url(#halo)"/><g fill="#ffe2c8"><path transform="rotate(0)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/><path transform="rotate(72)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/><path transform="rotate(144)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/><path transform="rotate(216)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/><path transform="rotate(288)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/></g><circle r="3" fill="#613447"/></g><g transform="translate(653 505)"><title>2026-12-06 · 2</title><g fill="#b97089"><path transform="rotate(0)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/><path transform="rotate(72)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/><path transform="rotate(144)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/><path transform="rotate(216)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/><path transform="rotate(288)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/></g><circle r="3" fill="#613447"/></g><g transform="translate(693 505)"><title>2026-12-13 · 10</title><circle class="glow" r="32" fill="url(#halo)"/><g fill="#ffe2c8"><path transform="rotate(0)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/><path transform="rotate(72)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/><path transform="rotate(144)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/><path transform="rotate(216)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/><path transform="rotate(288)" d="M0 1Q-11-9-3-15L0-12 3-15Q11-9 0 1"/></g><circle r="3" fill="#613447"/></g><text x="32" y="572" fill="#ead0a7" font-size="23" >Commits per day · UTC</text>
+<circle cx="389" cy="564" r="10" fill="#514454"/><text x="406" y="572" fill="#d2c8d7" font-size="22" >0</text>
+<circle cx="477" cy="564" r="10" fill="#b97089"/><text x="494" y="572" fill="#d2c8d7" font-size="22" >1–2</text>
+<circle cx="565" cy="564" r="10" fill="#ed9bb0"/><text x="582" y="572" fill="#d2c8d7" font-size="22" >3–5</text>
+<circle cx="653" cy="564" r="10" fill="#ffe2c8"/><text x="670" y="572" fill="#d2c8d7" font-size="22" >6+</text>
+<path d="M0 607H760V617H0Z" fill="#130f19"/><path d="M370 612l10-7 10 7-10 7Z" fill="#d08a9c"/><g transform="translate(0 620)"><text x="32" y="55" fill="#fff5ef" font-size="39" class="title">Selected projects</text>
 <text x="726" y="52" fill="#f29aac" font-size="23" text-anchor="end" letter-spacing="3">活動記録</text>
 <text x="32" y="100" fill="#d2c8d7" font-size="25" >8 commits   ·   8 releases incl. previews   ·   2 apps</text>
 <text x="32" y="155" fill="#ead0a7" font-size="27" >Commits by hour</text>
 <text x="726" y="155" fill="#d2c8d7" font-size="22" text-anchor="end">3-hour intervals  /  UTC</text>
 <path d="M0 173 Q380 216 760 173" stroke="#997a84" fill="none" stroke-width="2"/><g transform="translate(68 180)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#342c39" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#b4a8ba" font-size="28" text-anchor="middle">0</text>
 </g><text x="68" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">00</text>
-<g transform="translate(157 187)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><circle cy="46" r="52" opacity="0.4" fill="url(#halo)"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#b24560" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#fff5ef" font-size="28" text-anchor="middle">1</text>
+<g transform="translate(157 187)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><circle class="glow" style="animation-delay:-1s" cy="46" r="52" opacity="0.4" fill="url(#halo)"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#b24560" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#fff5ef" font-size="28" text-anchor="middle">1</text>
 </g><text x="157" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">03</text>
 <g transform="translate(246 192)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#342c39" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#b4a8ba" font-size="28" text-anchor="middle">0</text>
 </g><text x="246" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">06</text>
 <g transform="translate(335 194)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#342c39" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#b4a8ba" font-size="28" text-anchor="middle">0</text>
 </g><text x="335" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">09</text>
-<g transform="translate(424 194)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><circle cy="46" r="52" opacity="0.4" fill="url(#halo)"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#b24560" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#fff5ef" font-size="28" text-anchor="middle">1</text>
+<g transform="translate(424 194)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><circle class="glow" style="animation-delay:-4s" cy="46" r="52" opacity="0.4" fill="url(#halo)"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#b24560" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#fff5ef" font-size="28" text-anchor="middle">1</text>
 </g><text x="424" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">12</text>
 <g transform="translate(513 192)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#342c39" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#b4a8ba" font-size="28" text-anchor="middle">0</text>
 </g><text x="513" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">15</text>
-<g transform="translate(602 187)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><circle cy="46" r="52" opacity="1.0" fill="url(#halo)"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#b24560" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#fff5ef" font-size="28" text-anchor="middle">5</text>
+<g transform="translate(602 187)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><circle class="glow" style="animation-delay:-6s" cy="46" r="52" opacity="1.0" fill="url(#halo)"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#b24560" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#fff5ef" font-size="28" text-anchor="middle">5</text>
 </g><text x="602" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">18</text>
-<g transform="translate(691 180)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><circle cy="46" r="52" opacity="0.4" fill="url(#halo)"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#b24560" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#fff5ef" font-size="28" text-anchor="middle">1</text>
+<g transform="translate(691 180)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><circle class="glow" style="animation-delay:-7s" cy="46" r="52" opacity="0.4" fill="url(#halo)"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#b24560" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#fff5ef" font-size="28" text-anchor="middle">1</text>
 </g><text x="691" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">21</text>
 <text x="32" y="375" fill="#ead0a7" font-size="27" >Languages by code size</text>
 <rect x="32.00" y="397" width="316.11" height="15" fill="#f29aac"/><circle cx="40" cy="447" r="7" fill="#f29aac"/><text x="62" y="455" fill="#fff5ef" font-size="25" >TypeScript   45.4%</text>
@@ -49,4 +72,4 @@ text{font-family:Arial,'Yu Gothic',sans-serif}
 <rect x="605.99" y="397" width="56.46" height="15" fill="#ead0a7"/><circle cx="40" cy="487" r="7" fill="#ead0a7"/><text x="62" y="495" fill="#fff5ef" font-size="25" >CSS   8.1%</text>
 <rect x="662.45" y="397" width="42.40" height="15" fill="#f2edea"/><circle cx="394" cy="487" r="7" fill="#f2edea"/><text x="416" y="495" fill="#fff5ef" font-size="25" >JavaScript   6.1%</text>
 <rect x="704.86" y="397" width="23.14" height="15" fill="#a29ca7"/><circle cx="40" cy="527" r="7" fill="#a29ca7"/><text x="62" y="535" fill="#fff5ef" font-size="25" >Other   3.3%</text>
-</g></svg>
+</g></g></svg>
