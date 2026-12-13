@@ -4,6 +4,8 @@ The palette follows the hair ribbon and the mountain silhouettes. The small red 
 
 ## Editing
 
+- **Moon phases and toolkit** - edit src/chapters.py and run `python -B src/chapters.py`. Keep the alternate text in README.md in sync. The first, half and full moons mark the three chapters. The panel switches to three columns on phones and beside a wide GitHub sidebar.
+
 - **Development areas** — edit the labels and drawings in src/focus.py and run `python -B src/focus.py`. The two layouts use the same content. The stack in README.md describes tools used across projects. The language chart only describes the linked public code.
 
 - **Copy and links** — edit README.md. Each project image links to its public repository.
@@ -13,7 +15,17 @@ The palette follows the hair ribbon and the mountain silhouettes. The small red 
 
 ## Activity
 
-The only inputs are GitHub's public REST endpoints for [SenkifyMH](https://github.com/sss7nk/SenkifyMH) and [Telegram Wrapped](https://github.com/sss7nk/Telegram-Wrapped). The profile repository is excluded.
+All statistics use anonymous GitHub REST requests. Only the aggregate graphic is saved.
+
+### Public GitHub activity
+
+The top panel counts public, non-fork repositories owned by sss7nk, including this profile. Each blossom marks a day with commits attributed to sss7nk on their default branches, grouped by author date in UTC. The calendar spans 14 complete Monday-first weeks and the current week through Sunday. The last week is still in progress. Active days count distinct dates with at least one such commit. Empty squares indicate no recorded activity. Pink, rose and cream mark 1–2, 3–5 and 6+ commits respectively.
+
+GitHub's own contribution calendar also includes other kinds of contributions. This panel omits issues, reviews, pull requests as such, private contributions and automation by bots. A new public repository enters this total automatically. No repository list, raw events, commit messages or author contact details are published in the graphic.
+
+### Selected projects
+
+The lower panel uses only [SenkifyMH](https://github.com/sss7nk/SenkifyMH) and [Telegram Wrapped](https://github.com/sss7nk/Telegram-Wrapped). The profile repository is excluded here.
 
 Each lantern covers three hours starting at the hour shown in UTC. For each default branch, the chart takes up to 100 recent commits and counts those GitHub attributes to sss7nk by author time. This is a distribution by time of day, not the GitHub contributions calendar. Releases include public previews, up to 100 per app. Language percentages use the combined GitHub language byte totals. Other groups all but the top four languages.
 
