@@ -4,6 +4,8 @@ The palette follows the hair ribbon and the mountain silhouettes. The small red 
 
 ## Editing
 
+- **Development areas** — edit the labels and drawings in src/focus.py and run `python -B src/focus.py`. The two layouts use the same content. The stack in README.md describes tools used across projects. The language chart only describes the linked public code.
+
 - **Copy and links** — edit README.md. Each project image links to its public repository.
 - **Illustrations** — src/cel.jpg is the 3:1 banner and src/portrait.jpg is the separate square avatar. Both were generated for this profile. Upload the portrait in GitHub profile settings when changing it.
 - **Motion and cards** — edit src/art.py and run `python -B src/art.py` from the repository root. Commit the regenerated files in assets. Realign the moon glow if you change the composition. Wide and narrow project cards are generated together. Motion respects reduced-motion settings.
