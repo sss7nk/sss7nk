@@ -1,41 +1,35 @@
 name: Moonlight
 on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/moonlight.yml']
+    paths: ['src/activity.py', '.github/workflows/moonlight.yml']
 permissions: {}
+concurrency: moonlight-profile
 jobs:
-  privacy:
-    if: github.repository == 'sss7nk/sss7nk' && github.actor == 'sss7nk'
+  refresh:
+    if: github.repository == 'sss7nk/sss7nk' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     permissions:
       contents: write
     steps:
-      - name: Rebuild only the initial profile history with GitHub noreply
-        shell: bash
+      - name: Read public sources at the triggering revision
+        run: |
+          git init -q
+          git fetch -q --depth=1 https://github.com/sss7nk/sss7nk.git "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+      - name: Read public statistics without credentials
+        run: python3 -B src/activity.py
+      - name: Update only the changed image
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          git init -q
-          git remote add origin https://github.com/sss7nk/sss7nk.git
-          git fetch -q --no-tags origin refs/heads/main
-          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-list --count FETCH_HEAD)" = 3
-          test "$(git rev-parse FETCH_HEAD~2^{tree})" = f7f70a9b2a20e47f3a363252537d98e2840e2a0b
-          test "$(git rev-parse FETCH_HEAD~1^{tree})" = b313cb03672d87a4022c2c7efc899d96cd7ea819
-          test "$(git diff --name-only FETCH_HEAD~1 FETCH_HEAD)" = .github/workflows/moonlight.yml
-          git config user.name sss7nk
-          git config user.email '328723659+sss7nk@users.noreply.github.com'
-          parent=()
-          for old in FETCH_HEAD~2 FETCH_HEAD~1 FETCH_HEAD; do
-            export GIT_AUTHOR_DATE="$(git show -s --format=%aI "$old")"
-            export GIT_COMMITTER_DATE="$(git show -s --format=%cI "$old")"
-            tree=$(git rev-parse "$old^{tree}")
-            clean=$(git show -s --format=%B "$old" | git commit-tree "$tree" "${parent[@]}")
-            git diff --exit-code --quiet "$old" "$clean"
-            parent=(-p "$clean")
-          done
-          test "$(git log "$clean" --format='%ae%n%ce' | sort -u)" = '328723659+sss7nk@users.noreply.github.com'
-          git -c credential.helper='!gh auth git-credential' push --quiet --force-with-lease="refs/heads/main:$GITHUB_SHA" origin "$clean:refs/heads/main"
+          path=assets/activity.svg
+          if git diff --quiet -- "$path"; then exit 0; fi
+          test "$(gh api repos/sss7nk/sss7nk/commits/main --jq .sha)" = "$GITHUB_SHA"
+          gh api --silent --method PUT "repos/sss7nk/sss7nk/contents/$path" \
+            -f message="Refresh public project activity" -f branch=main \
+            -f sha="$(git rev-parse "HEAD:$path")" -f content="$(base64 -w0 "$path")"
