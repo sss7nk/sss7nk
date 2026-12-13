@@ -1,0 +1,18 @@
+# 月夜 · Moonlit rooftop
+
+The palette follows the hair ribbon and the mountain silhouettes. The small red seal combines a 7 with a horizontal stroke. The opening and closing scenes share a moon and a few falling petals.
+
+## Editing
+
+- **Copy and links** — edit README.md. Each project image links to its public repository.
+- **Illustrations** — src/cel.jpg is the 3:1 banner and src/portrait.jpg is the separate square avatar. Both were generated for this profile. Upload the portrait in GitHub profile settings when changing it.
+- **Motion and cards** — edit src/art.py and run `python -B src/art.py` from the repository root. Commit the regenerated files in assets. Realign the moon glow if you change the composition. Wide and narrow project cards are generated together. Motion respects reduced-motion settings.
+- **Stats** — run `python -B src/activity.py` with internet access or use the Moonlight workflow on main. Python 3.10+ and its standard library are sufficient.
+
+## Activity
+
+The only inputs are GitHub's public REST endpoints for [SenkifyMH](https://github.com/sss7nk/SenkifyMH) and [Telegram Wrapped](https://github.com/sss7nk/Telegram-Wrapped). The profile repository is excluded.
+
+Each lantern covers three hours starting at the hour shown in UTC. For each default branch, the chart takes up to 100 recent commits and counts those GitHub attributes to sss7nk by author time. This is a distribution by time of day, not the GitHub contributions calendar. Releases include public previews, up to 100 per app. Language percentages use the combined GitHub language byte totals. Other groups all but the top four languages.
+
+Every day at 04:23 UTC the scheduled job checks for changes. Only assets/activity.svg can be updated by the publishing command. If the requests fail, the previous image stays in place. GitHub may pause scheduled jobs after inactivity. The workflow can be restarted from the Actions tab.
