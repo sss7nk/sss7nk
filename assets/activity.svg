@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="565" viewBox="0 0 760 565" role="img">
+<title>8 commits, 8 releases. TypeScript   45.4%, C#   37.1%, CSS   8.1%, JavaScript   6.1%, Other   3.3%</title>
+<style>
+text{font-family:Arial,'Yu Gothic',sans-serif}
+.title{font-family:Georgia,'Times New Roman',serif}
+@media (prefers-reduced-motion:no-preference){
+ .wind{animation:drift var(--t) linear var(--d) infinite}
+ .turn{animation:turn 18s linear infinite}
+ .float{animation:fly 6s ease-in-out infinite}
+ .glow{animation:glow 5s ease-in-out infinite alternate}
+}
+@keyframes drift{0%{transform:translate(0,-45px) rotate(0deg)}
+ 45%{transform:translate(-85px,var(--mid)) rotate(155deg)}
+ 75%{transform:translate(-80px,var(--low)) rotate(280deg)}
+ 100%{transform:translate(-180px,var(--end)) rotate(400deg)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes fly{50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes glow{from{opacity:.42}to{opacity:.95}}
+</style>
+<defs><linearGradient id="ink" x2="1" y2=".35">
+<stop stop-color="#18151e"/><stop offset=".65" stop-color="#29232f"/><stop offset="1" stop-color="#493744"/>
+</linearGradient><radialGradient id="halo"><stop stop-color="#ffdabe" stop-opacity=".45"/><stop offset="1" stop-color="#ffdcba" stop-opacity="0"/></radialGradient>
+<clipPath id="frame"><rect width="760" height="565" rx="11"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect width="100%" height="100%" fill="url(#ink)"/>
+<text x="32" y="55" fill="#fff5ef" font-size="39" class="title">Project activity</text>
+<text x="726" y="52" fill="#f29aac" font-size="23" text-anchor="end" letter-spacing="3">活動記録</text>
+<text x="32" y="100" fill="#d2c8d7" font-size="25" >8 commits   ·   8 releases incl. previews   ·   2 apps</text>
+<text x="32" y="155" fill="#ead0a7" font-size="27" >Commits by hour</text>
+<text x="726" y="155" fill="#d2c8d7" font-size="22" text-anchor="end">3-hour intervals  /  UTC</text>
+<path d="M0 173 Q380 216 760 173" stroke="#997a84" fill="none" stroke-width="2"/><g transform="translate(68 180)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#342c39" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#b4a8ba" font-size="28" text-anchor="middle">0</text>
+</g><text x="68" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">00</text>
+<g transform="translate(157 187)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><circle cy="46" r="52" opacity="0.4" fill="url(#halo)"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#b24560" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#fff5ef" font-size="28" text-anchor="middle">1</text>
+</g><text x="157" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">03</text>
+<g transform="translate(246 192)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#342c39" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#b4a8ba" font-size="28" text-anchor="middle">0</text>
+</g><text x="246" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">06</text>
+<g transform="translate(335 194)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#342c39" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#b4a8ba" font-size="28" text-anchor="middle">0</text>
+</g><text x="335" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">09</text>
+<g transform="translate(424 194)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><circle cy="46" r="52" opacity="0.4" fill="url(#halo)"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#b24560" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#fff5ef" font-size="28" text-anchor="middle">1</text>
+</g><text x="424" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">12</text>
+<g transform="translate(513 192)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#342c39" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#b4a8ba" font-size="28" text-anchor="middle">0</text>
+</g><text x="513" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">15</text>
+<g transform="translate(602 187)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><circle cy="46" r="52" opacity="1.0" fill="url(#halo)"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#b24560" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#fff5ef" font-size="28" text-anchor="middle">5</text>
+</g><text x="602" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">18</text>
+<g transform="translate(691 180)"><path d="M0 0V14" stroke="#d3ab9d" stroke-width="2"/><circle cy="46" r="52" opacity="0.4" fill="url(#halo)"/><rect x="-29" y="12" width="58" height="66" rx="23" fill="#b24560" stroke="#977484"/><path d="M-15 12H15M-15 78H15" stroke="#caa99d" stroke-width="5"/><text x="0" y="55" fill="#fff5ef" font-size="28" text-anchor="middle">1</text>
+</g><text x="691" y="314" fill="#d2c8d7" font-size="23" text-anchor="middle">21</text>
+<text x="32" y="375" fill="#ead0a7" font-size="27" >Languages by code size</text>
+<rect x="32.00" y="397" width="316.11" height="15" fill="#f29aac"/><circle cx="40" cy="447" r="7" fill="#f29aac"/><text x="62" y="455" fill="#fff5ef" font-size="25" >TypeScript   45.4%</text>
+<rect x="348.11" y="397" width="257.88" height="15" fill="#c7b1ea"/><circle cx="394" cy="447" r="7" fill="#c7b1ea"/><text x="416" y="455" fill="#fff5ef" font-size="25" >C#   37.1%</text>
+<rect x="605.99" y="397" width="56.46" height="15" fill="#ead0a7"/><circle cx="40" cy="487" r="7" fill="#ead0a7"/><text x="62" y="495" fill="#fff5ef" font-size="25" >CSS   8.1%</text>
+<rect x="662.45" y="397" width="42.40" height="15" fill="#f2edea"/><circle cx="394" cy="487" r="7" fill="#f2edea"/><text x="416" y="495" fill="#fff5ef" font-size="25" >JavaScript   6.1%</text>
+<rect x="704.86" y="397" width="23.14" height="15" fill="#a29ca7"/><circle cx="40" cy="527" r="7" fill="#a29ca7"/><text x="62" y="535" fill="#fff5ef" font-size="25" >Other   3.3%</text>
+</g></svg>

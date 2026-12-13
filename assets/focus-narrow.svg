@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="620" height="492" viewBox="0 0 620 492" role="img">
+<title>What I build</title>
+<style>
+text{font-family:Arial,'Yu Gothic',sans-serif}
+.title{font-family:Georgia,'Times New Roman',serif}
+@media (prefers-reduced-motion:no-preference){
+ .wind{animation:drift var(--t) linear var(--d) infinite}
+ .turn{animation:turn 18s linear infinite}
+ .float{animation:fly 6s ease-in-out infinite}
+ .glow{animation:glow 5s ease-in-out infinite alternate}
+}
+@keyframes drift{0%{transform:translate(0,-45px) rotate(0deg)}
+ 45%{transform:translate(-85px,var(--mid)) rotate(155deg)}
+ 75%{transform:translate(-80px,var(--low)) rotate(280deg)}
+ 100%{transform:translate(-180px,var(--end)) rotate(400deg)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes fly{50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes glow{from{opacity:.42}to{opacity:.95}}
+</style>
+<defs><linearGradient id="ink" x2="1" y2=".35">
+<stop stop-color="#18151e"/><stop offset=".65" stop-color="#29232f"/><stop offset="1" stop-color="#493744"/>
+</linearGradient><radialGradient id="halo"><stop stop-color="#ffdabe" stop-opacity=".45"/><stop offset="1" stop-color="#ffdcba" stop-opacity="0"/></radialGradient>
+<clipPath id="frame"><rect width="620" height="492" rx="9"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect width="100%" height="100%" fill="url(#ink)"/>
+<circle class="glow" cx="540" cy="32" r="143" fill="url(#halo)"/><text x="35" y="51" fill="#fff5ef" font-size="39" class="title">What I build</text>
+<text x="586" y="47" fill="#ead0a7" font-size="22" letter-spacing="4" text-anchor="end">開発分野</text>
+<path d="M36 72H584" stroke="#d6b7cd" opacity=".27"/><g transform="translate(68 126)"><circle r="35" fill="#221d28" stroke="#755664"/><path stroke="#f29aac" stroke-linecap="round" stroke-linejoin="round" d="M-16-12H16Q23-12 26 9Q27 23 14 12L9 7H-9L-14 12Q-27 23-26 9Q-23-12-16-12ZM-16-1H-6M-11-6V4M11 1h.1M16-4h.1" fill="none" stroke-width="3.5"/><text x="58" y="-3" fill="#fff5ef" font-size="33" class="title">Multiplayer games</text>
+<text x="58" y="31" fill="#d2c8d7" font-size="26" >Game design and prototyping</text>
+</g><g transform="translate(68 219)"><circle r="35" fill="#221d28" stroke="#755664"/><path stroke="#f29aac" stroke-linecap="round" stroke-linejoin="round" d="M-21-16H21V12H-21ZM-21-7H21M-8 12V19M8 12V19M-15 19H15M-11-7V12" fill="none" stroke-width="3.5"/><text x="58" y="-3" fill="#fff5ef" font-size="33" class="title">Desktop software</text>
+<text x="58" y="31" fill="#d2c8d7" font-size="26" >Windows apps and customization</text>
+</g><g transform="translate(68 312)"><circle r="35" fill="#221d28" stroke="#755664"/><path stroke="#f29aac" stroke-linecap="round" stroke-linejoin="round" d="M-11-11L-22 0-11 11M11-11L22 0 11 11M5-18L-5 18" fill="none" stroke-width="3.5"/><text x="58" y="-3" fill="#fff5ef" font-size="33" class="title">Web &amp; UI/UX</text>
+<text x="58" y="31" fill="#d2c8d7" font-size="26" >Interactive tools and interfaces</text>
+</g><g transform="translate(68 405)"><circle r="35" fill="#221d28" stroke="#755664"/><path stroke="#f29aac" stroke-linecap="round" stroke-linejoin="round" d="M-16-10Q-9-24 8-17L17-9M17-19V-9H7M16 10Q9 24-8 17L-17 9M-17 19V9H-7M0-6L5 0 0 6-5 0Z" fill="none" stroke-width="3.5"/><text x="58" y="-3" fill="#fff5ef" font-size="33" class="title">Automation</text>
+<text x="58" y="31" fill="#d2c8d7" font-size="26" >Scripts and AI-assisted workflows</text>
+</g><g transform="translate(0 450) scale(0.5636363636363636 1)"><path fill="#66556d" d="M0 10L145 31 230 20 333 35 509 9 658 31 743 24 830 36 970 15 1100 30V42H0Z"/><path fill="#15131c" d="M0 3L205 34 287 29 421 39 606 25 787 38 910 20 955 29 1100 0V42H0Z"/><g class="glow" fill="#ffdaa3"><path d="M120 32h6v3h-6zM131 32h4v3h-4zM137 32h6v3h-6zM902 24h7v3h-7zM914 24h5v3h-5z"/></g></g></g></svg>

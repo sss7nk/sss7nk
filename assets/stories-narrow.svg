@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="252" viewBox="0 0 640 252" role="img">
+<title>Telegram Wrapped</title>
+<style>
+text{font-family:Arial,'Yu Gothic',sans-serif}
+.title{font-family:Georgia,'Times New Roman',serif}
+@media (prefers-reduced-motion:no-preference){
+ .wind{animation:drift var(--t) linear var(--d) infinite}
+ .turn{animation:turn 18s linear infinite}
+ .float{animation:fly 6s ease-in-out infinite}
+ .glow{animation:glow 5s ease-in-out infinite alternate}
+}
+@keyframes drift{0%{transform:translate(0,-45px) rotate(0deg)}
+ 45%{transform:translate(-85px,var(--mid)) rotate(155deg)}
+ 75%{transform:translate(-80px,var(--low)) rotate(280deg)}
+ 100%{transform:translate(-180px,var(--end)) rotate(400deg)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes fly{50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes glow{from{opacity:.42}to{opacity:.95}}
+</style>
+<defs><linearGradient id="ink" x2="1" y2=".35">
+<stop stop-color="#18151e"/><stop offset=".65" stop-color="#29232f"/><stop offset="1" stop-color="#493744"/>
+</linearGradient><radialGradient id="halo"><stop stop-color="#ffdabe" stop-opacity=".45"/><stop offset="1" stop-color="#ffdcba" stop-opacity="0"/></radialGradient>
+<clipPath id="frame"><rect width="640" height="252" rx="10"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect width="100%" height="100%" fill="url(#ink)"/>
+<g transform="translate(555 126) scale(0.73)"><circle r="101" stroke="#c6a4af" stroke-width="1" opacity=".45" fill="none"/><g class="float">
+<path fill="#e1bdce" d="M-82-56L-32 31 16 42 39 12Z"/>
+<path fill="#fff1df" d="M-82-56L-12 23 14 9Z"/>
+<path fill="#b25770" d="M-32 31L-56-8-92-2-53-21 7 28Z"/>
+<path fill="#e2a5b4" d="M-32 31L-53-21-9 17Z"/>
+<path fill="#fff1df" d="M-22 21L59-71 28 16 16 42Z"/>
+<path fill="#b9a2c2" d="M-22 21L59-71 2 15Z"/>
+<path fill="#cc788e" d="M2 15L88-11 16 42Z"/>
+<path fill="#90344e" d="M2 15L88-11 34 15Z"/></g></g><g transform="translate(356 0)"><g class="wind" transform="translate(0 48)" style="--t:16s;--d:-10s;--mid:108px;--low:191px;--end:302px">
+<path transform="scale(0.56)" d="M-12 5Q-4-10 10-7L8-4 12-4Q8 8-12 5" fill="#bf647f" opacity=".84"/></g></g><g transform="translate(121 0)"><g class="wind" transform="translate(0 103)" style="--t:19s;--d:-65s;--mid:108px;--low:191px;--end:302px">
+<path transform="scale(0.32)" d="M-12 5Q-4-10 10-7L8-4 12-4Q8 8-12 5" fill="#f29aac" opacity=".84"/></g></g><g transform="translate(63 0)"><g class="wind" transform="translate(0 32)" style="--t:16s;--d:-31s;--mid:108px;--low:191px;--end:302px">
+<path transform="scale(0.46)" d="M-12 5Q-4-10 10-7L8-4 12-4Q8 8-12 5" fill="#f29aac" opacity=".84"/></g></g><g transform="translate(589 0)"><g class="wind" transform="translate(0 118)" style="--t:10s;--d:-16s;--mid:108px;--low:191px;--end:302px">
+<path transform="scale(0.63)" d="M-12 5Q-4-10 10-7L8-4 12-4Q8 8-12 5" fill="#f29aac" opacity=".84"/></g></g><g transform="translate(670 0)"><g class="wind" transform="translate(0 170)" style="--t:19s;--d:-74s;--mid:108px;--low:191px;--end:302px">
+<path transform="scale(0.67)" d="M-12 5Q-4-10 10-7L8-4 12-4Q8 8-12 5" fill="#bf647f" opacity=".84"/></g></g><text x="28" y="41" fill="#f29aac" font-size="22" letter-spacing="3">02   /   記録</text>
+<text x="28" y="96" fill="#fff5ef" font-size="48" class="title">Telegram Wrapped</text>
+<text x="28" y="142" fill="#fff5ef" font-size="28" >Turn a chat export into a</text>
+<text x="28" y="177" fill="#fff5ef" font-size="28" >year of animated stories.</text>
+<text x="28" y="227" fill="#ead0a7" font-size="24" >TypeScript   /   React   /   Electron</text>
+<path d="M590 47l24-24m-22 0h22v22" stroke="#fff5ef" stroke-width="3" fill="none"/></g></svg>
