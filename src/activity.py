@@ -77,12 +77,15 @@ def calendar(start,counts,repos,end):
     for i,day in enumerate(['Mon','','Wed','','Fri','','Sun']):
         if day:
             art += txt(-15,25+34*i,day,22,SOFT,right)
-    last = -3
-    for week in range(15):
-        date = start+timedelta(weeks=week)
-        if (week==0 or date.day<=7) and week-last>=2:
-            art += txt(40*week,-18,date.strftime('%b'),22,SOFT)
-            last=week
+    # Label the month that owns most of the week, using Thursday as the midpoint.
+    # A single partial column at the left must not hide the next full month.
+    weeks = [start+timedelta(weeks=i,days=3) for i in range(15)]
+    for i,date in enumerate(weeks):
+        if i and date.month == weeks[i-1].month:
+            continue
+        if i == 0 and date.month != weeks[1].month:
+            continue
+        art += txt(40*i,-18,date.strftime('%b'),22,SOFT)
     art += '</g>'
     colors = ['#514454','#b97089','#ed9bb0','#ffe2c8']
     for day,n in sorted(counts.items()):
