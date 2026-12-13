@@ -39,11 +39,11 @@ def bay(small):
 <g fill="#e1bbc9" opacity=".53" class="haze"><path d="M630 101L690 94Q724 77 775 88Q814 78 833 90L968 98Z M897 51Q950 49 976 41Q1008 27 1036 39L1124 44Z"/></g>
 <path d="M543 165L665 104 708 126 795 58 832 87 861 97 902 119 932 108 989 123 1040 87 1102 63V199H543Z" fill="#6a536b"/>
 <path d="M754 91L795 58 832 87 803 76 812 90 790 72 780 83 782 75Z" fill="#f3d9d4" opacity=".65"/>
-<path d="M640 177L747 114 810 144 851 131 932 161 998 121 1035 129 1080 111V188H640Z" fill="#48384e"/>
-<path d="M646 181L777 148 863 177 948 171 1080 132V204H646Z" fill="#30263b"/>
+<path d="M460 165L640 177 747 114 810 144 851 131 932 161 998 121 1035 129 1080 111V194H460Z" fill="#48384e"/>
+<path d="M460 172L646 181 777 148 863 177 948 171 1080 132V204H460Z" fill="#30263b"/>
 <g transform="translate(748 173) scale(.5)" fill="#30263b">{pines(18,0,10,3)}</g>
-<path d="M678 191H1080V280H678Z" fill="#524058"/>
-<path d="M688 192H1080M708 201H891M940 210H1080M795 241H1040" stroke="#ae8295" opacity=".67"/>
+<path d="M460 191H1080V280H460Z" fill="#524058"/>
+<path d="M560 192H1080M708 201H891M940 210H1080M795 241H1040" stroke="#ae8295" opacity=".67"/>
 <g transform="translate(900 195)" stroke="#ffdbbf" stroke-linecap="round" stroke-width="2">
 """
     for j in range(7):
@@ -70,9 +70,9 @@ def bay(small):
 """
     if small:
         landscape = landscape.replace('offset=".56"', 'offset=".66"').replace('offset=".79"', 'offset=".84"')
-        return ('<g transform="translate(-19 195) scale(.63 .72)">'+landscape+'</g>'
-                '<defs><linearGradient id="veil" x2="0" y2="1"><stop stop-color="#29232f"/><stop offset="1" stop-color="#29232f" stop-opacity="0"/></linearGradient></defs>'
-                '<rect width="640" y="195" height="58" fill="url(#veil)"/>'
+        return ('<defs><linearGradient id="veil" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".29" stop-color="white"/></linearGradient>'
+                '<mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="280"><rect width="1080" height="280" fill="url(#veil)"/></mask></defs>'
+                '<g transform="translate(-19 195) scale(.63 .72)"><g mask="url(#fade)">'+landscape+'</g></g>'
                 '<rect width="640" height="396" fill="url(#shore)"/>')
     return landscape+'<rect width="1080" height="280" fill="url(#shore)"/>'
 
@@ -94,7 +94,7 @@ def rail(w,h):
 
 
 def study(small):
-    pos = 'translate(430 -2) scale(.61)' if small else 'translate(750 1)'
+    pos = 'translate(448 0) scale(.55)' if small else 'translate(750 1)'
     return f"""<g transform="{pos}">
 <defs><clipPath id="window"><circle cx="175" cy="142" r="118"/></clipPath>
 <linearGradient id="view" x2="0" y2="1"><stop stop-color="#43384d"/><stop offset="1" stop-color="#966e7c"/></linearGradient></defs>
