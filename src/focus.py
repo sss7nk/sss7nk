@@ -1,5 +1,6 @@
 """Draw the four disciplines as a single moonlit landscape."""
 from art import write, txt, MILK, ROSE, SOFT, GOLD
+from chapters import MOTION, star, rule
 
 AREAS = [
     ('Multiplayer games', 'Game design and prototyping',
@@ -15,14 +16,16 @@ AREAS = [
 
 def focus(narrow=False):
     width,height = (620,492) if narrow else (1100,310)
-    body = f'<circle class="glow" cx="{width-80}" cy="32" r="143" fill="url(#halo)"/>'
+    body = MOTION + f'<circle class="glow" cx="{width-80}" cy="32" r="143" fill="url(#halo)"/>'
     body += txt(35,51,'What I build',39,MILK,'class="title"')
     body += txt(width-34,47,'開発分野',22,GOLD,'letter-spacing="4" text-anchor="end"')
-    body += f'<path d="M36 72H{width-36}" stroke="#d6b7cd" opacity=".27"/>'
+    body += rule(width,72)
     for i,(name,desc,path) in enumerate(AREAS):
         x,y = (68,126+93*i) if narrow else (72+533*(i%2),133+98*(i//2))
         body += f'<g transform="translate({x} {y})">'
-        body += f'<circle r="35" fill="#221d28" stroke="#755664"/><path stroke="{ROSE}" stroke-linecap="round" stroke-linejoin="round" d="{path}" fill="none" stroke-width="3.5"/>'
+        tint = [ROSE,GOLD,'#cfbce6',ROSE][i]
+        body += f'<circle r="35" fill="#221d28" stroke="#755664"/><path stroke="{tint}" stroke-linecap="round" stroke-linejoin="round" d="{path}" fill="none" stroke-width="3.5"/>'
+        body += f'<g class="turn" style="animation-delay:-{i*4}s"><path d="M-39 0A39 39 0 0 1-19-34" stroke="{tint}" stroke-width="2" fill="none"/>{star(-19,-34,.59,i)}</g>'
         body += txt(58,-3,name,33 if narrow else 31,MILK,'class="title"')
         body += txt(58,31,desc,26 if narrow else 23,SOFT)
         body += '</g>'

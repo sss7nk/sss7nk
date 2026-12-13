@@ -112,10 +112,27 @@ def card(music,small):
 
 
 def footer():
-    body = '<circle cx="521" cy="88" r="53" fill="#fae8d1"/><circle class="glow" cx="521" cy="88" r="126" fill="url(#halo)"/>'
-    body += '<path fill="#69576c" d="M0 60L89 40 170 62 209 58 362 94 445 75 548 100 668 60 769 78 910 35 1040 74V142H0Z"/><path fill="#362c3f" d="M0 30L210 103 351 88 521 121 612 86 671 91 831 51 912 58 1040 8V142H0Z"/><path fill="#19151f" d="M0 77L160 104 280 101 487 132 803 98 935 85 1040 63V142H0Z"/>'
-    body += txt(43,79,'またね',30,MILK,'letter-spacing="5"')+petals(1040,142,9,.65)
-    write('dusk.svg',1040,142,'See you again',body)
+    body = '''<circle class="glow" cx="746" cy="103" r="209" fill="url(#halo)"/>
+<circle cx="746" cy="103" r="67" fill="#ffe7cc"/>
+<path fill="#efcbcd" opacity=".47" d="M570 95Q657 81 719 93L880 99 746 101ZM721 67Q773 61 800 59L855 65Z"/>
+<path fill="#8a6e83" d="M259 182L476 124 532 131 631 100 703 126 774 115 878 145 1040 105V222H259Z"/>
+<path fill="#544258" d="M0 139L87 147 168 139 320 163 406 143 533 166 680 133 754 154 848 110 939 129 1040 99V222H0Z"/>
+<path fill="#312638" d="M0 130L137 178 215 160 296 184 422 155 510 181 660 170 715 182 835 154 998 129 1040 137V222H0Z"/>
+<path fill="#16121d" d="M0 151L116 171 182 182 251 177 390 204 614 193 760 187 872 146 1040 128V222H0Z"/>
+<g transform="translate(902 32)" fill="#211a29">
+<path d="M0 0L3 25H-3ZM-15 44H15V129H-15Z"/>'''
+    for level in range(4):
+        body += f'<g transform="translate(0 {24+level*23}) scale({1+level*.18} 1)"><path d="M0 0Q15 17 33 12L27 18Q0 24-27 18L-33 12Q-15 17 0 0Z"/><path d="M-10 22h3v5h-3zM-2 22h3v5h-3zM6 22h3v5h-3z" fill="#d79e87"/></g>'
+    body += '</g><path fill="#120f19" d="M1040 54L963 74 944 68 953 80 915 101 959 88 980 104 1010 100 1040 123Z"/>'
+    rng = Random(21)
+    for i in range(38):
+        x,y = rng.randrange(340,1030),rng.randrange(8,145)
+        if (x-746)**2+(y-103)**2 > 5500:
+            body += f'<circle cx="{x}" cy="{y}" r="{rng.choice([1,1.8])}" fill="#f3cfbe" opacity=".65"/>'
+    body += txt(48,68,'またね',32,ROSE,'letter-spacing="8"')
+    body += txt(46,125,'See you again.',56,MILK,'class="title"')
+    body += petals(1040,222,10,.78)
+    write('dusk.svg',1040,222,'またね · See you again',body)
 
 
 if __name__ == '__main__':
